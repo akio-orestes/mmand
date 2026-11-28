@@ -1,24 +1,44 @@
+
 /* ==========================================================
-   1. PERSONALIZAÇÃO — somente você edita; visitantes não têm
-   nenhum controle sobre a aparência.
+   1. PERSONALIZAÇÃO
    ========================================================== */
 :root {
   /* Fundo da página */
   --page-bg-color: #121118;
   --page-bg-image: none;            /* ex.: url("fundo.jpg") */
-  --page-overlay-color: #121118;    /* cor sólida por cima da imagem de fundo */
-  --page-overlay-opacity: 0;        /* 0 a 1 */
+  --page-overlay-color: #121118;
+  --page-overlay-opacity: 0;
 
-  /* Imagem de capa do cartão */
-  --cover-image: none;              /* ex.: url("capa.jpg") */
-  --cover-position: center;
-  --cover-color: #404045;           /* cor-base no mobile (aparece sem imagem) */
-  --cover-color-wide: #4d4d54;      /* cor-base no tablet/PC */
-  --cover-overlay-color: #121118;   /* cor sólida por cima da imagem de capa */
-  --cover-overlay-opacity: 0;       /* com fotos, suba (ex.: .55) para garantir contraste AA do texto */
+  /* ========================================================
+     IMAGENS DE CAPA POR DISPOSITIVO
 
-  /* Texto do botão "Get in Touch": #fff = igual ao protótipo (≈2,7:1);
-     #1f1e27 = atinge AA (≥5,6:1) */
+     Mobile: até 639px
+     Tablet: 640px até 1023px
+     Desktop: a partir de 1024px
+     ======================================================== */
+
+  --cover-image-mobile: url("images/cover-mobile.webp");
+  --cover-image-tablet: url("images/cover-tablet.webp");
+  --cover-image-desktop: url("images/cover-desktop.webp");
+
+  /* Imagem ativa: mobile é o padrão */
+  --cover-image: var(--cover-image-mobile);
+
+  /* Posicionamento independente de cada imagem */
+  --cover-position-mobile: center;
+  --cover-position-tablet: center;
+  --cover-position-desktop: center;
+
+  /* Posicionamento ativo */
+  --cover-position: var(--cover-position-mobile);
+
+  /* Cores da capa */
+  --cover-color: #404045;
+  --cover-color-wide: #4d4d54;
+  --cover-overlay-color: #121118;
+  --cover-overlay-opacity: 0;
+
+  /* Texto do botão Get in Touch */
   --cta-text: #ffffff;
 }
 
@@ -32,10 +52,11 @@
   --lilac: #d1c4e9;
   --text: #ffffff;
   --muted: #a3a1b2;
-  --on-image: #f3f3f4;              /* texto sobre a capa (do tablet) */
+  --on-image: #f3f3f4;
   --footer-bg: #1f1e27;
   --g1: #bb7ec6;
   --g2: #e68399;
+
   --sans: "Figtree", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   --display: "Outfit", var(--sans);
   --ease: cubic-bezier(.2, .7, .2, 1);
@@ -44,127 +65,443 @@
 /* ==========================================================
    3. BASE
    ========================================================== */
-*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  margin: 0; min-height: 100dvh; position: relative;
-  font: 400 1rem/1.6 var(--sans); color: var(--text);
-  overflow-wrap: anywhere; /* emojis e textos longos não quebram o layout */
+  margin: 0;
+  min-height: 100dvh;
+  position: relative;
+  font: 400 1rem/1.6 var(--sans);
+  color: var(--text);
+  overflow-wrap: anywhere;
   background-color: var(--page-bg-color);
   background-image: var(--page-bg-image);
-  background-size: cover; background-position: center; background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
+
 body::before {
-  content: ""; position: fixed; inset: 0; pointer-events: none;
-  background: var(--page-overlay-color); opacity: var(--page-overlay-opacity);
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: var(--page-overlay-color);
+  opacity: var(--page-overlay-opacity);
 }
-.page { position: relative; min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem; }
-:focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; }
-.sr, .label .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.page {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+:focus-visible {
+  outline: 3px solid var(--lilac);
+  outline-offset: 3px;
+}
+
+.sr, .label .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 /* Ícones */
-.icon { width: 1.375rem; height: 1.375rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.spark { width: 1.5rem; height: 1.5rem; flex: none; fill: currentColor; stroke: none; transform-box: fill-box; transform-origin: center; }
+.icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.spark {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: currentColor;
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+}
 
 /* ==========================================================
    4. CARTÃO — MOBILE (padrão)
    ========================================================== */
 .card {
-  position: relative; width: 100%; max-width: 24rem; overflow: hidden;
-  border-radius: 2.25rem; background: var(--card);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .04);
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  overflow: hidden;
+  border-radius: 2.25rem;
+  background: var(--card);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, .6),
+    0 0 0 1px rgba(255, 255, 255, .04);
   animation: rise .8s var(--ease) backwards;
 }
+
 .cover {
-  position: absolute; inset: 0 0 auto; height: 19rem;
-  background-color: var(--cover-color); background-image: var(--cover-image);
-  background-size: cover; background-position: var(--cover-position);
+  position: absolute;
+  inset: 0 0 auto;
+  height: 19rem;
+  background-color: var(--cover-color);
+  background-image: var(--cover-image);
+  background-size: cover;
+  background-position: var(--cover-position);
   animation: settle 1.6s var(--ease) backwards;
 }
-.cover::after { content: ""; position: absolute; inset: 0; background: var(--cover-overlay-color); opacity: var(--cover-overlay-opacity); }
+
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cover-overlay-color);
+  opacity: var(--cover-overlay-opacity);
+}
 
 .panel {
-  position: relative; margin-top: 17.5rem; padding: 2rem 1.5rem 1.75rem;
-  background: var(--card); border-radius: 1.75rem 1.75rem 0 0; box-shadow: 0 -1px 0 var(--line);
+  position: relative;
+  margin-top: 17.5rem;
+  padding: 2rem 1.5rem 1.75rem;
+  background: var(--card);
+  border-radius: 1.75rem 1.75rem 0 0;
+  box-shadow: 0 -1px 0 var(--line);
 }
-.title { margin: 0; display: flex; align-items: center; gap: .5rem; font: 700 2.75rem/1.1 var(--display); letter-spacing: -.02em; }
-.title .spark { color: var(--lilac); }
-.meta { margin: .75rem 0 1.25rem; font-size: .75rem; font-weight: 500; letter-spacing: .02em; color: var(--lilac); }
-.bio { margin: 0 0 1.75rem; font-size: .9375rem; line-height: 1.7; color: var(--muted); }
-.bio strong { color: var(--text); font-weight: 700; }
 
-.links { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: .75rem; }
-.link, .cta { position: relative; overflow: hidden; display: flex; align-items: center; text-decoration: none; }
-.link {
-  gap: 1rem; min-height: 3.5rem; padding: 0 1.25rem; color: var(--text); font-weight: 500;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 1rem;
-  --glow: rgba(209, 196, 233, .14);
-  transition: transform .3s var(--ease), border-color .3s, background-color .3s;
+.title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font: 700 2.75rem/1.1 var(--display);
+  letter-spacing: -.02em;
 }
-.link .icon { color: var(--lilac); }
-.link .go { margin-left: auto; width: 1.125rem; height: 1.125rem; transition: transform .3s var(--ease); }
-.link:hover { transform: translateY(-2px); border-color: rgba(209, 196, 233, .45); }
-.link:hover .go { transform: translate(3px, -3px); }
-.link:active, .cta:active { transform: scale(.98); }
+
+.title .spark {
+  color: var(--lilac);
+}
+
+.meta {
+  margin: .75rem 0 1.25rem;
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: var(--lilac);
+}
+
+.bio {
+  margin: 0 0 1.75rem;
+  font-size: .9375rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.bio strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.links {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+  display: grid;
+  gap: .75rem;
+}
+
+.link, .cta {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.link {
+  gap: 1rem;
+  min-height: 3.5rem;
+  padding: 0 1.25rem;
+  color: var(--text);
+  font-weight: 500;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  --glow: rgba(209, 196, 233, .14);
+  transition:
+    transform .3s var(--ease),
+    border-color .3s,
+    background-color .3s;
+}
+
+.link .icon {
+  color: var(--lilac);
+}
+
+.link .go {
+  margin-left: auto;
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform .3s var(--ease);
+}
+
+.link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(209, 196, 233, .45);
+}
+
+.link:hover .go {
+  transform: translate(3px, -3px);
+}
+
+.link:active, .cta:active {
+  transform: scale(.98);
+}
 
 .cta {
-  justify-content: center; gap: .625rem; min-height: 3.5rem; padding: 0 1.75rem; border-radius: 999px;
-  color: var(--cta-text); font-weight: 600; background: linear-gradient(90deg, var(--g1), var(--g2));
+  justify-content: center;
+  gap: .625rem;
+  min-height: 3.5rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  color: var(--cta-text);
+  font-weight: 600;
+  background: linear-gradient(90deg, var(--g1), var(--g2));
   box-shadow: 0 12px 28px -8px rgba(230, 131, 153, .55);
   --glow: rgba(255, 255, 255, .28);
-  transition: transform .3s var(--ease), box-shadow .3s;
+  transition:
+    transform .3s var(--ease),
+    box-shadow .3s;
 }
-.cta .icon { width: 1.25rem; height: 1.25rem; }
-.cta .spark { width: .875rem; height: .875rem; }
-.cta:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -8px rgba(230, 131, 153, .7); }
+
+.cta .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.cta .spark {
+  width: .875rem;
+  height: .875rem;
+}
+
+.cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -8px rgba(230, 131, 153, .7);
+}
 
 /* Brilho que segue o ponteiro (--mx/--my definidos no script.js) */
 .link::before, .cta::before {
-  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(7.5rem circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
+  background: radial-gradient(
+    7.5rem circle at var(--mx, 50%) var(--my, 50%),
+    var(--glow),
+    transparent 70%
+  );
 }
-.link:hover::before, .cta:hover::before { opacity: 1; }
-.link > *, .cta > * { position: relative; }
+
+.link:hover::before, .cta:hover::before {
+  opacity: 1;
+}
+
+.link > *, .cta > * {
+  position: relative;
+}
 
 /* ==========================================================
    5. ANIMAÇÕES
    ========================================================== */
-.reveal { animation: rise .7s var(--ease) backwards; animation-delay: calc(var(--i, 0) * 70ms + 250ms); }
-.spark.twinkle { animation: twinkle .9s var(--ease); }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes settle { from { opacity: 0; transform: scale(1.08); } }
-@keyframes twinkle { 50% { transform: rotate(90deg) scale(1.35); } to { transform: rotate(180deg); } }
+.reveal {
+  animation: rise .7s var(--ease) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 250ms);
+}
+
+.spark.twinkle {
+  animation: twinkle .9s var(--ease);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    transform: rotate(90deg) scale(1.35);
+  }
+
+  to {
+    transform: rotate(180deg);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* ==========================================================
    6. TABLET (≥ 640 px): texto sobre a capa + barra inferior
    ========================================================== */
 @media (min-width: 40em) {
-  .page { padding: 3rem; }
-  .card { max-width: 42rem; border-radius: 2rem; }
-  .cover { height: 100%; background-color: var(--cover-color-wide); }
-  .panel { --footer-bg: #24232f; margin: 0; min-height: 36rem; display: grid; grid-template-rows: 1fr auto; background: none; border-radius: 0; box-shadow: none; }
-  .intro { align-self: end; padding: 0 3rem 2.5rem; text-shadow: 0 1px 14px rgba(18, 17, 24, .35); }
-  .title { font-size: 3rem; }
-  .meta { margin: 1rem 0 1.25rem; font-size: .8125rem; }
-  .bio { max-width: 38rem; margin: 0; font-size: 1rem; color: var(--on-image); }
-  .actions { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding: 1.75rem 3rem; background: var(--footer-bg); }
-  .links { display: flex; gap: .5rem; margin: 0; }
-  .link { justify-content: center; width: 2.75rem; min-height: 2.75rem; padding: 0; background: none; border-color: transparent; border-radius: .875rem; }
-  .link:hover { background: rgba(209, 196, 233, .1); border-color: rgba(209, 196, 233, .3); }
-  .link .go { display: none; }
-  .label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .cta { min-height: 2.75rem; padding: 0 1.5rem; font-size: .875rem; }
+
+  /* Ativa a capa específica para tablet */
+  :root {
+    --cover-image: var(--cover-image-tablet);
+    --cover-position: var(--cover-position-tablet);
+  }
+
+  .page {
+    padding: 3rem;
+  }
+
+  .card {
+    max-width: 42rem;
+    border-radius: 2rem;
+  }
+
+  .cover {
+    height: 100%;
+    background-color: var(--cover-color-wide);
+  }
+
+  .panel {
+    --footer-bg: #24232f;
+    margin: 0;
+    min-height: 36rem;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .intro {
+    align-self: end;
+    padding: 0 3rem 2.5rem;
+    text-shadow: 0 1px 14px rgba(18, 17, 24, .35);
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .meta {
+    margin: 1rem 0 1.25rem;
+    font-size: .8125rem;
+  }
+
+  .bio {
+    max-width: 38rem;
+    margin: 0;
+    font-size: 1rem;
+    color: var(--on-image);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 3rem;
+    background: var(--footer-bg);
+  }
+
+  .links {
+    display: flex;
+    gap: .5rem;
+    margin: 0;
+  }
+
+  .link {
+    justify-content: center;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0;
+    background: none;
+    border-color: transparent;
+    border-radius: .875rem;
+  }
+
+  .link:hover {
+    background: rgba(209, 196, 233, .1);
+    border-color: rgba(209, 196, 233, .3);
+  }
+
+  .link .go {
+    display: none;
+  }
+
+  .label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .cta {
+    min-height: 2.75rem;
+    padding: 0 1.5rem;
+    font-size: .875rem;
+  }
 }
 
 /* ==========================================================
    7. DESKTOP (≥ 1024 px)
    ========================================================== */
 @media (min-width: 64em) {
-  .card { max-width: 57rem; border-radius: 2.25rem; }
-  .panel { --footer-bg: #1f1e27; min-height: 31.25rem; }
-  .bio { max-width: 42rem; font-size: .9375rem; }
+
+  /* Ativa a capa específica para desktop */
+  :root {
+    --cover-image: var(--cover-image-desktop);
+    --cover-position: var(--cover-position-desktop);
+  }
+
+  .card {
+    max-width: 57rem;
+    border-radius: 2.25rem;
+  }
+
+  .panel {
+    --footer-bg: #1f1e27;
+    min-height: 31.25rem;
+  }
+
+  .bio {
+    max-width: 42rem;
+    font-size: .9375rem;
+  }
 }
+
