@@ -17,9 +17,9 @@
      Desktop: a partir de 1024px
      ======================================================== */
 
-  --cover-image-mobile: url("images/cover-mobile.webp");
-  --cover-image-tablet: url("images/cover-tablet.webp");
-  --cover-image-desktop: url("images/cover-desktop.webp");
+  --cover-image-mobile: url("images/cover-mobile.png");
+  --cover-image-tablet: url("images/cover-tablet.png");
+  --cover-image-desktop: url("images/cover-desktop.png");
 
   /* Imagem ativa: mobile é o padrão */
   --cover-image: var(--cover-image-mobile);
