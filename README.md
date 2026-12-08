@@ -6,8 +6,6 @@
 
 </div>
 
----
-
 ### ✦ sobre
 
 Uma página de links única, escura e responsiva: capa, bio, redes sociais e um botão rosa de contato.
