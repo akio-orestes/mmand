@@ -9,6 +9,10 @@
   --page-overlay-color: #121118;
   --page-overlay-opacity: 0;
 
+  /* Gradiente hiper sutil: do roxo escuro do fundo até o rosa do botão.
+     Para ajustar a intensidade, mude o último valor (.07); direção: 160deg. */
+  --page-gradient: linear-gradient(160deg, rgba(198, 26, 109, 0) 0%, rgba(198, 26, 109, .07) 100%);
+
   /* ========================================================
      IMAGENS DE CAPA POR DISPOSITIVO
 
@@ -33,8 +37,8 @@
   --cover-position: var(--cover-position-mobile);
 
   /* Cores da capa */
-  --cover-color: #404045;
-  --cover-color-wide: #4d4d54;
+  --cover-color: #1f1e27;
+  --cover-color-wide: #1f1e27;
   --cover-overlay-color: #121118;
   --cover-overlay-opacity: 0;
 
@@ -50,12 +54,13 @@
   --surface: #26252e;
   --line: #2c2a3a;
   --lilac: #d1c4e9;
+  --accent: #b486be;
   --text: #ffffff;
   --muted: #a3a1b2;
   --on-image: #f3f3f4;
   --footer-bg: #1f1e27;
-  --g1: #bb7ec6;
-  --g2: #e68399;
+  --g1: #cb327b;
+  --g2: #c2025e;
 
   --sans: "Figtree", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
   --display: "Outfit", var(--sans);
@@ -81,7 +86,7 @@ body {
   color: var(--text);
   overflow-wrap: anywhere;
   background-color: var(--page-bg-color);
-  background-image: var(--page-bg-image);
+  background-image: var(--page-gradient), var(--page-bg-image);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -194,7 +199,7 @@ body::before {
 }
 
 .title .spark {
-  color: var(--lilac);
+  color: var(--accent);
 }
 
 .meta {
@@ -242,7 +247,7 @@ body::before {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 1rem;
-  --glow: rgba(209, 196, 233, .14);
+  --glow: rgba(180, 134, 190, .14);
   transition:
     transform .3s var(--ease),
     border-color .3s,
@@ -250,7 +255,7 @@ body::before {
 }
 
 .link .icon {
-  color: var(--lilac);
+  color: var(--accent);
 }
 
 .link .go {
@@ -262,7 +267,7 @@ body::before {
 
 .link:hover {
   transform: translateY(-2px);
-  border-color: rgba(209, 196, 233, .45);
+  border-color: rgba(180, 134, 190, .45);
 }
 
 .link:hover .go {
@@ -282,7 +287,7 @@ body::before {
   color: var(--cta-text);
   font-weight: 600;
   background: linear-gradient(90deg, var(--g1), var(--g2));
-  box-shadow: 0 12px 28px -8px rgba(230, 131, 153, .55);
+  box-shadow: 0 10px 16px -4px rgba(198, 25, 108, .3);
   --glow: rgba(255, 255, 255, .28);
   transition:
     transform .3s var(--ease),
@@ -301,7 +306,7 @@ body::before {
 
 .cta:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 34px -8px rgba(230, 131, 153, .7);
+  box-shadow: 0 14px 22px -4px rgba(198, 25, 108, .4);
 }
 
 /* Brilho que segue o ponteiro (--mx/--my definidos no script.js) */
@@ -528,4 +533,3 @@ body::before {
     margin-bottom: 2rem;
   }
 }
-
